@@ -9,6 +9,10 @@
   Nessuna installazione, nessun server, nessun account: i brani restano sul tuo computer.
 </p>
 
+<p align="center">
+  <a href="https://giuseppenugara.github.io/ngmusic/"><strong>▶ Prova Ngmusic online</strong></a>
+</p>
+
 ---
 
 ## Cos'è
@@ -29,8 +33,9 @@ già pronta.
 
 ## Come si usa
 
-1. Scarica `ngmusic.html` (oppure clona il repository)
-2. Aprilo con **Chrome** o **Edge**
+1. Apri la [versione online](https://giuseppenugara.github.io/ngmusic/) con **Chrome** o **Edge**,
+   oppure scarica `ngmusic.html` e aprilo dal computer
+2. Non serve installare nulla
 3. Scegli la cartella che contiene la tua musica
 
 > La scelta della cartella usa la File System Access API, oggi disponibile nei browser
