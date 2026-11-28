@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Ngmusic: tessera NgLab con la legatura ng e un vinile al posto del libro -->
+  <rect width="512" height="512" rx="112" fill="#00243D"/>
+  <g transform="translate(57 66) scale(1.36)">
+    <path d="M41 171 V88 A59 59 0 0 1 159 88 V171 A59 59 0 0 1 66.2 219.3" fill="none" stroke="#F8F5F0" stroke-width="23"/>
+    <circle cx="122" cy="124" r="37" fill="none" stroke="#F8F5F0" stroke-width="23"/>
+    <circle cx="48.9" cy="200.5" r="12" fill="#F0A050"/>
+  </g>
+  <g>
+    <circle cx="391" cy="342" r="63" fill="#DDD8CC"/>
+    <circle cx="385" cy="337" r="63" fill="#F8F5F0"/>
+    <circle cx="385" cy="337" r="51" fill="none" stroke="#DDD8CC" stroke-width="3"/>
+    <circle cx="385" cy="337" r="41" fill="none" stroke="#DDD8CC" stroke-width="3"/>
+    <circle cx="385" cy="337" r="22" fill="#F0A050"/>
+    <circle cx="385" cy="337" r="5" fill="#00243D"/>
+  </g>
+</svg>
