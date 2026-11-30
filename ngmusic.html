@@ -395,10 +395,47 @@ html.verifica body { visibility: hidden; }
 .radio-ico { color: var(--accent); }
 .radio-ico .ic { width: 22px; height: 22px; }
 .c-url { font-family: var(--mono); font-size: .75rem; color: var(--muted); max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* ---- effetto vetro smerigliato ----
+   sotto: il blu notte con aloni morbidi (periwinkle, arancio tenue e il colore della copertina che suona);
+   sopra: pannelli semitrasparenti che sfocano lo sfondo, con un bordo chiaro sottile. Colori della palette invariati. */
+@property --amb { syntax: '<color>'; inherits: false; initial-value: rgba(159, 176, 234, 0); }
+:root { --glass: rgba(24, 32, 65, .55); --glass-forte: rgba(24, 32, 65, .78); --glass-tenue: rgba(15, 20, 40, .35);
+  --glass-bordo: rgba(231, 234, 244, .09); --sfoca: blur(20px) saturate(140%); }
+html, body { background: var(--bg); }
+body { background: transparent; }
+#ambiente { position: fixed; inset: 0; z-index: -1; pointer-events: none; --amb: rgba(159, 176, 234, 0);
+  background:
+    radial-gradient(60% 55% at 12% 0%, rgba(159, 176, 234, .26), transparent 70%),
+    radial-gradient(55% 50% at 88% 100%, rgba(240, 161, 78, .13), transparent 70%),
+    radial-gradient(65% 70% at 68% 35%, var(--amb), transparent 72%),
+    var(--bg);
+  transition: --amb 1.6s ease; }
+header.top, .col-head, footer.player, footer.status, .actions-bar { background: var(--glass); -webkit-backdrop-filter: var(--sfoca); backdrop-filter: var(--sfoca); }
+header.top { border-bottom: 2px solid var(--brand-line); }
+.col-nav { background: var(--glass-tenue); -webkit-backdrop-filter: var(--sfoca); backdrop-filter: var(--sfoca); }
+.col { border-right-color: var(--glass-bordo); }
+.col-head, footer.status { border-color: var(--glass-bordo); }
+footer.player { background: var(--glass-forte); border-top: 1px solid var(--glass-bordo); }
+.table-wrap, fieldset { background: var(--glass); border-color: var(--glass-bordo); -webkit-backdrop-filter: var(--sfoca); backdrop-filter: var(--sfoca); }
+table.data th { background: var(--glass-forte); border-bottom-color: var(--glass-bordo); }
+table.data td { border-bottom-color: var(--glass-bordo); }
+table.data tbody tr:hover { background: rgba(159, 176, 234, .07); }
+.btn { background: rgba(31, 40, 80, .55); }
+input[type=text], input[type=url], input[type=email], input[type=number], input[type=date], input[type=search], textarea, select { background: rgba(15, 20, 40, .6); }
+.nav-item:hover { background: rgba(159, 176, 234, .06); }
+.nav-item.active { background: rgba(159, 176, 234, .12); border-color: var(--glass-bordo); }
+dialog, .start-card { background: var(--glass-forte); border-color: var(--glass-bordo); -webkit-backdrop-filter: var(--sfoca); backdrop-filter: var(--sfoca); }
+dialog::backdrop { background: rgba(8, 11, 24, .45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.start-band { background: transparent; }
+.fs { background: transparent; }
+.fs::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(8, 11, 24, .55); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); }
+.cover { border-color: var(--glass-bordo); }
+@media (prefers-reduced-motion: reduce) { #ambiente { transition: none; } }
 </style>
 <script>document.documentElement.classList.add('verifica');</script>
 </head>
 <body>
+<div id="ambiente" aria-hidden="true"></div>
 
 <section id="start">
   <div class="start-card">
@@ -1736,6 +1773,7 @@ function aggiornaRadio() {
   $('#plThumb').replaceChildren(h('span', { class: 'radio-ico' }, icona('radio')));
   $('#tCur').textContent = '0:00'; $('#tDur').textContent = 'LIVE'; seek.value = 0; seek.disabled = true;
   cambiaDisco(null);
+  sfondoAmbiente('rgb(240, 161, 78)', .16);
   statoDischi();
   $$('#view tr[data-id]').forEach(tr => tr.classList.remove('playing'));
   $$('#view tr[data-radio]').forEach(tr => tr.classList.toggle('playing', tr.dataset.radio === r.id));
@@ -1859,10 +1897,18 @@ async function coloreCopertina(key) {
   coloriAlbum.set(key, col);
   return col;
 }
+/* alone dietro al disco e sfondo dell'app: prendono il colore della copertina (ambra con la radio) */
+const ambienteEl = document.getElementById('ambiente');
+function sfondoAmbiente(col, forza) {
+  const v = col ? col.replace('rgb(', 'rgba(').replace(')', `, ${forza})`) : 'rgba(159, 176, 234, 0)';
+  ambienteEl.style.setProperty('--amb', v);
+}
 async function aggiornaAlone(key) {
+  if (curRadio) { sfondoAmbiente('rgb(240, 161, 78)', .16); return; }
   const col = key ? await coloreCopertina(key) : null;
   if (key !== (tracks.get(curId) || {}).albumKey && key) return;
   npGlow.style.backgroundColor = col || '';
+  sfondoAmbiente(col, .38);
 }
 
 let discoT, discoKey = null;
